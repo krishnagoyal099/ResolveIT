@@ -175,43 +175,15 @@ npm test
 
 ---
 
-## 9. Code0 AI Development Experience (VS Code Extension)
-> **Extension Reference**: [Code0 on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=frigga.code0)
+## 9. Code0 AI Development Experience
 
-### Activity 1: Understanding the Application Architecture
-- **Objective**: Validate separation of concerns between the React SPA, Express REST API, and Vercel Serverless entry point.
-- **Example Code0 Prompt**:
-  > *"Review `server/app.js`, `server/server.js`, and `server/api/index.js`. Explain how separating the Express configuration from `app.listen()` enables zero-downtime deployment on Vercel Serverless Functions while preserving local development."*
-- **What I Independently Verified**: Verified that `server/api/index.js` exports `app` directly without binding a port, and confirmed `server/vercel.json` rewrites all routes to `/api/index.js`.
-- **Final Result**: Clean dual-mode Express architecture supporting both `npm run dev` locally and serverless execution on Vercel.
+Code0 (VS Code Extension) was used throughout development to speed up architecture review, debugging, and verification:
 
-### Activity 2: Developing React Components
-- **Objective**: Build accessible, controlled form and filter components in React using Tailwind CSS.
-- **Example Code0 Prompt**:
-  > *"Inspect `client/src/components/issues/IssueForm.jsx` and suggest edge-case improvements for synchronous field-level validation on `title` (5–120 chars) and `description` (10–2000 chars) so they match the Mongoose schema constraints."*
-- **What I Independently Verified**: Fixed `initialValues` object reference stability in `IssueForm.jsx` and tested submitting whitespace-only and boundary-length strings in the browser form to confirm error messages render accurately.
-- **Final Result**: `IssueForm.jsx` enforces identical validation rules on the client as `Issue.js` enforces on the server.
-
-### Activity 3: Creating Express REST APIs
-- **Objective**: Design RESTful endpoints with search, filtering, sorting, and pagination in `issueController.js`.
-- **Example Code0 Prompt**:
-  > *"Analyze `getIssues` in `server/controllers/issueController.js`. Verify that user search strings are escaped against ReDoS/regex injection before constructing the MongoDB `$regex` query."*
-- **What I Independently Verified**: Verified query parameter sanitization and tested `GET /api/issues` responses.
-- **Final Result**: Safe, parameterized search and filter queries with pagination metadata.
-
-### Activity 4: Integrating MongoDB and Mongoose
-- **Objective**: Implement serverless connection caching and single-round-trip dashboard aggregations.
-- **Example Code0 Prompt**:
-  > *"Review `server/config/db.js` and the `$facet` aggregation pipeline in `getIssueStats`. Explain how caching the connection promise on `global.mongoose` prevents connection pool exhaustion in serverless environments."*
-- **What I Independently Verified**: Checked `mongoose.connection.readyState` across consecutive API requests and verified all dashboard counters match actual collection documents.
-- **Final Result**: Reliable MongoDB Atlas connection management and real-time `$facet` dashboard metrics.
-
-### Activity 5: Debugging, Testing, and Refactoring
-- **Objective**: Write automated API tests and verify route precedence in Express.
-- **Example Code0 Prompt**:
-  > *"Check `server/routes/issueRoutes.js` and `server/tests/issue.test.js`. Confirm why `GET /stats` must be declared before `GET /:id` and generate additional test cases for malformed ObjectIds."*
-- **What I Independently Verified**: Executed `npm test` (6/6 passing) and `npx vitest run tests/issue.integration.test.js` (20/20 passing) in `server/`.
-- **Final Result**: All routes resolve unambiguously and return consistent HTTP status codes (`200`, `201`, `400`, `404`, `500`).
+1. **Application Architecture**: Validated the separation between `server/app.js`, `server/server.js`, and `server/api/index.js` for both local development and Vercel Serverless deployment.
+2. **React Form Debugging**: Fixed `IssueForm.jsx` where an inline default `initialValues` object reset form state on every keystroke, and aligned client-side validation with Mongoose schema constraints.
+3. **Express REST APIs**: Verified search regex escaping, query filtering, sorting, and pagination in `server/controllers/issueController.js`.
+4. **MongoDB & Mongoose Integration**: Reviewed serverless connection caching in `server/config/db.js` and `$facet` aggregation in `getIssueStats`.
+5. **Testing & CI**: Verified Express route ordering (`/stats` before `/:id`), ran Vitest unit and MongoDB integration suites, and configured `.github/workflows/ci.yml`.
 
 ---
 
