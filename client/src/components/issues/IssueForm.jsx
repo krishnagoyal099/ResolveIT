@@ -6,14 +6,16 @@ import {
   ISSUE_STATUSES,
 } from '../../utils/constants';
 
+const DEFAULT_INITIAL_VALUES = {
+  title: '',
+  description: '',
+  category: 'Electrical',
+  priority: 'Medium',
+  status: 'Pending',
+};
+
 const IssueForm = ({
-  initialValues = {
-    title: '',
-    description: '',
-    category: 'Electrical',
-    priority: 'Medium',
-    status: 'Pending',
-  },
+  initialValues = DEFAULT_INITIAL_VALUES,
   isEditMode = false,
   isSubmitting = false,
   serverError = null,

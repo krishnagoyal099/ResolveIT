@@ -139,7 +139,11 @@ npm run build
 
 ## Screenshots / Demonstration
 
-> *Add screenshots or a short screen recording of the Dashboard, Issue Directory, and Issue Details pages here.*
+### Operations Dashboard
+![Operations Dashboard](docs/screenshots/dashboard.jpg)
+
+### Report a Maintenance Issue
+![Report a Maintenance Issue](docs/screenshots/create-issue.png)
 
 ---
 
