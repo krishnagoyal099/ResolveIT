@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="client/src/assets/logo.svg" alt="ResolveIt Logo" width="72" height="72" />
+</p>
+
 # ResolveIt
 
 **Report it. Track it. Resolve it.**
