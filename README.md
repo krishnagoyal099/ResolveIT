@@ -150,11 +150,11 @@ npm test
 
 Code0 (VS Code Extension) was used throughout development to speed up architecture review, debugging, and verification:
 
-1. **Application Architecture**: Validated the separation between `server/app.js`, `server/server.js`, and `server/api/index.js` for both local development and Vercel Serverless deployment.
-2. **React Form Debugging**: Fixed `IssueForm.jsx` where an inline default `initialValues` object reset form state on every keystroke, and aligned client-side validation with Mongoose schema constraints.
-3. **Express REST APIs**: Verified search regex escaping, query filtering, sorting, and pagination in `server/controllers/issueController.js`.
-4. **MongoDB & Mongoose Integration**: Reviewed serverless connection caching in `server/config/db.js` and `$facet` aggregation in `getIssueStats`.
-5. **Testing & CI**: Verified Express route ordering (`/stats` before `/:id`), ran Vitest unit and MongoDB integration suites, and configured `.github/workflows/ci.yml`.
+1. **Application Architecture**: Validated the separation between `server/app.js`, `server/server.js`, and `server/api/index.js` for both local development and Vercel Serverless deployment. ([Proof](docs/proofs/proof-1-architecture.jpg))
+2. **React Form Debugging**: Fixed `IssueForm.jsx` where an inline default `initialValues` object reset form state on every keystroke, and aligned client-side validation with Mongoose schema constraints. ([Proof](docs/proofs/proof-2-react-form.jpg))
+3. **Express REST APIs**: Verified search regex escaping, query filtering, sorting, and pagination in `server/controllers/issueController.js`. ([Proof 1](docs/proofs/proof-3-rest-api-1.png) | [Proof 2](docs/proofs/proof-4-rest-api-2.jpg))
+4. **MongoDB & Mongoose Integration**: Reviewed serverless connection caching in `server/config/db.js` and `$facet` aggregation in `getIssueStats`. ([Proof](docs/proofs/proof-5-mongodb.jpg))
+5. **Testing & CI**: Verified Express route ordering (`/stats` before `/:id`), ran Vitest unit and MongoDB integration suites, and configured `.github/workflows/ci.yml`. ([Proof 1](docs/proofs/proof-6-testing-1.png) | [Proof 2](docs/proofs/proof-7-testing-2.jpg))
 
 ---
 
