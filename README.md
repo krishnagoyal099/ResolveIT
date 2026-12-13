@@ -146,36 +146,7 @@ npm test
 
 ---
 
-## 8. Vercel-Only & MongoDB Atlas Deployment Guide
-
-### Part A: Configure MongoDB Atlas
-1. Log in to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) and create a free **M0 Cluster**.
-2. Go to **Database Access** -> **Add New Database User** -> create a username and strong password with `Read and write to any database` permissions.
-3. Go to **Network Access** -> **Add IP Address** -> select **Allow Access from Anywhere (`0.0.0.0/0`)** so Vercel Serverless Functions (which use dynamic egress IPs) can connect.
-4. Click **Connect** -> **Drivers** -> copy your connection string and replace `<password>` with your database user password and set the database name to `resolveit`.
-
-### Part B: Deploy the Backend to Vercel (Serverless Functions)
-1. Push your complete repository to GitHub.
-2. Log in to [Vercel](https://vercel.com) -> **Add New Project** -> Import your `ResolveIT` GitHub repository.
-3. Set **Project Name** to `resolveit-api` and configure **Root Directory** to `server`.
-4. Under **Environment Variables**, add:
-   - `NODE_ENV` = `production`
-   - `MONGODB_URI` = `mongodb+srv://...`
-   - `CLIENT_URL` = `*` (update to your exact frontend Vercel URL once deployed)
-5. Click **Deploy**. Copy the generated backend domain (e.g., `https://resolveit-api.vercel.app`) and verify `https://resolveit-api.vercel.app/api/health` returns `200 OK`.
-
-### Part C: Deploy the Frontend to Vercel
-1. In Vercel, click **Add New Project** -> Import the same `ResolveIT` GitHub repository.
-2. Set **Project Name** to `resolveit-client` and configure **Root Directory** to `client`.
-3. Framework Preset will auto-detect **Vite**.
-4. Under **Environment Variables**, add:
-   - `VITE_API_BASE_URL` = `https://<your-backend-vercel-domain>.vercel.app/api`
-5. Click **Deploy**.
-6. Once deployed, copy the frontend URL (e.g., `https://resolveit-client.vercel.app`), return to your `resolveit-api` Vercel project settings -> **Environment Variables**, set `CLIENT_URL` to `https://resolveit-client.vercel.app`, and redeploy the backend.
-
----
-
-## 9. Code0 AI Development Experience
+## 8. Code0 AI Development Experience
 
 Code0 (VS Code Extension) was used throughout development to speed up architecture review, debugging, and verification:
 
@@ -187,7 +158,7 @@ Code0 (VS Code Extension) was used throughout development to speed up architectu
 
 ---
 
-## 10. Screenshots
+## 9. Screenshots
 
 ### Live Analytics Dashboard
 ![Operations Dashboard](docs/screenshots/dashboard.jpg)
@@ -197,7 +168,7 @@ Code0 (VS Code Extension) was used throughout development to speed up architectu
 
 ---
 
-## 11. Known Limitations & Future Improvements
+## 10. Known Limitations & Future Improvements
 - **Current Limitations**:
   - Public workspace access (no role-based login required in v1.0 assessment scope).
   - Image attachments for maintenance issues are not yet stored.
